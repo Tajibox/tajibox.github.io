@@ -32,7 +32,18 @@ python -m http.server 8000
 ```
 
 ## Publicación
-GitHub Pages desde la rama `main`.
+Sitio en vivo: **https://tajibox.github.io**
+Se publica solo con GitHub Pages cada vez que hay un cambio en `main` (tarda 1–2 minutos).
+
+## Cómo trabajamos en grupo
+1. Clona el repo: `git clone https://github.com/Tajibox/tajibox.github.io.git`
+2. Crea una rama para tu cambio: `git checkout -b mi-cambio`
+3. Haz tus cambios, revisa en local (`python -m http.server 8000`) y sube la rama: `git push -u origin mi-cambio`
+4. Abre un Pull Request en GitHub y avisa al grupo para que alguien lo revise.
+5. Al fusionarlo en `main`, la web se actualiza sola.
+
+Cambios pequeños (un texto, un color) se pueden hacer directo desde la web de GitHub con el botón del lápiz.
+Reglas: no subir claves ni datos privados, mantener la paleta y tipografías de la marca, y probar en celular antes de fusionar.
 
 ## Licencia
 © TAJIBOX. El código del sitio es público para consulta; el logotipo y la identidad de marca son propiedad de TAJIBOX y no pueden reutilizarse sin autorización.
