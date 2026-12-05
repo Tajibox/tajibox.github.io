@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TAJIBOX — Technology Solutions</title>
+<meta name="description" content="TAJIBOX, socio tecnológico integral desde Santa Cruz de la Sierra, Bolivia: software a medida, ERP/CRM, inteligencia artificial, cloud y consultoría con estándar internacional.">
+<meta name="theme-color" content="#292B32">
+<meta property="og:title" content="TAJIBOX — Technology Solutions">
+<meta property="og:description" content="Raíces firmes. Tecnología que escala.">
+<meta property="og:image" content="assets/logo-oscuro.jpg">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== Design tokens TAJIBOX ===== */
+:root{
+  --grafito:#292B32; --rosa:#E9A0B7; --blanco:#FFFFFF; --petalo:#F6DCE5;
+  --cafe:#665047; --cafe-calido:#A87965;
+  --verde:#159B62; --verde-suave:#B7E3CE; --verde-profundo:#243A32;
+  --f-tit:"Plus Jakarta Sans","Space Grotesk",system-ui,sans-serif;
+  --f-txt:"Inter",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,monospace;
+  --radio:14px; --ancho:1120px;
+  /* claro */
+  --fondo:#FFFFFF; --fondo-2:#FAF5F7; --superficie:#FFFFFF; --borde:#ECE3E7;
+  --texto:#292B32; --texto-2:#5E5A5C; --acento:#C9708E; --acento-fondo:#F6DCE5;
+}
+:root[data-theme="dark"]{
+  --fondo:#292B32; --fondo-2:#24262C; --superficie:#31333B; --borde:#3D3F48;
+  --texto:#FFFFFF; --texto-2:#C4C0C6; --acento:#E9A0B7; --acento-fondo:rgba(233,160,183,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--fondo);color:var(--texto);font:16px/1.65 var(--f-txt);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.cont{max-width:var(--ancho);margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--f-tit);line-height:1.15;letter-spacing:-.01em}
+.etiqueta{font:500 12px/1 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--acento)}
+
+/* nav */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--fondo) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--borde)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 19px/1 var(--f-tit);letter-spacing:.06em}
+.marca svg{width:30px;height:30px}
+.nav ul{display:flex;gap:26px;list-style:none;font-size:14px;font-weight:500}
+.nav ul a{text-decoration:none;color:var(--texto-2)}
+.nav ul a:hover{color:var(--texto)}
+.tema{background:none;border:1px solid var(--borde);color:var(--texto);width:38px;height:38px;border-radius:50%;cursor:pointer;display:grid;place-items:center}
+.tema svg{width:18px;height:18px}
+@media(max-width:720px){.nav ul{display:none}}
+
+/* hero */
+.hero{padding:72px 0 88px;display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(36px,5.4vw,60px);font-weight:800;margin:18px 0}
+.hero h1 span{color:var(--acento)}
+.hero p{color:var(--texto-2);font-size:18px;max-width:520px}
+.botones{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid transparent}
+.btn-pri{background:var(--rosa);color:var(--grafito)}
+.btn-pri:hover{background:#F0B4C7}
+.btn-sec{border-color:var(--borde);color:var(--texto)}
+.btn-sec:hover{border-color:var(--acento)}
+.logo-hero{border-radius:22px;overflow:hidden;border:1px solid var(--borde);box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.logo-claro{display:none}
+:root:not([data-theme="dark"]) .logo-oscuro{display:none}
+:root:not([data-theme="dark"]) .logo-claro{display:block}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding:48px 0 64px}.logo-hero{order:-1;max-width:440px}}
+
+/* secciones */
+section{padding:84px 0}
+.alt{background:var(--fondo-2);border-top:1px solid var(--borde);border-bottom:1px solid var(--borde)}
+.cab{max-width:640px;margin-bottom:44px}
+.cab h2{font-size:clamp(28px,3.6vw,40px);margin-top:12px}
+.cab p{color:var(--texto-2);margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.tarjeta{background:var(--superficie);border:1px solid var(--borde);border-radius:var(--radio);padding:26px;transition:border-color .2s,transform .2s}
+.tarjeta:hover{border-color:var(--acento);transform:translateY(-2px)}
+.tarjeta .sub{font:500 11px/1 var(--f-mono);letter-spacing:.16em;color:var(--texto-2)}
+.tarjeta h3{font-size:22px;margin:8px 0 10px;letter-spacing:.04em}
+.tarjeta h3 b{color:var(--acento);font-weight:800}
+.tarjeta p{color:var(--texto-2);font-size:15px}
+.ico{width:42px;height:42px;border-radius:10px;background:var(--acento-fondo);color:var(--acento);display:grid;place-items:center;margin-bottom:18px}
+.ico svg{width:22px;height:22px}
+
+/* significado */
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mitad{padding:34px;border-radius:var(--radio);border:1px solid var(--borde);background:var(--superficie)}
+.mitad .palabra{font:800 44px/1 var(--f-tit);letter-spacing:.06em}
+.mitad:first-child .palabra{color:var(--acento)}
+.mitad p{color:var(--texto-2);margin-top:14px}
+@media(max-width:720px){.dos{grid-template-columns:1fr}}
+
+/* valores */
+.valores{display:flex;flex-wrap:wrap;gap:10px}
+.valores span{padding:9px 18px;border-radius:999px;border:1px solid var(--borde);font-weight:500;font-size:15px}
+
+/* cta */
+.cta{text-align:center;padding:72px 24px;border-radius:24px;background:var(--grafito);color:#fff;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;inset:auto -80px -120px auto;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(233,160,183,.25),transparent 70%)}
+.cta h2{font-size:clamp(28px,4vw,44px)}
+.cta p{color:#C4C0C6;margin:14px auto 28px;max-width:520px}
+:root[data-theme="dark"] .cta{background:var(--superficie);border:1px solid var(--borde)}
+
+footer{padding:36px 0;border-top:1px solid var(--borde);color:var(--texto-2);font-size:14px}
+.pie{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}
+.verde{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--verde);margin-right:8px;vertical-align:middle}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="flor" viewBox="-50 -50 100 100">
+    <g fill="#E9A0B7">
+      <path id="petalo" d="M0 0C-20-10-21-34 0-47C21-34 20-10 0 0Z"/>
+      <use href="#petalo" transform="rotate(72)"/><use href="#petalo" transform="rotate(144)"/>
+      <use href="#petalo" transform="rotate(216)"/><use href="#petalo" transform="rotate(288)"/>
+    </g>
+    <g stroke="#665047" stroke-width="2.6" stroke-linecap="round">
+      <path d="M0 0V-24M0 0L22.8-7.4M0 0L14.1 19.4M0 0L-14.1 19.4M0 0L-22.8-7.4"/>
+    </g>
+    <g fill="#665047"><circle r="6.5"/><circle cy="-24" r="3.6"/><circle cx="22.8" cy="-7.4" r="3.6"/><circle cx="14.1" cy="19.4" r="3.6"/><circle cx="-14.1" cy="19.4" r="3.6"/><circle cx="-22.8" cy="-7.4" r="3.6"/></g>
+  </symbol>
+</svg>
+
+<header>
+  <div class="cont nav">
+    <a class="marca" href="#inicio"><svg><use href="#flor"/></svg>TAJIBOX</a>
+    <ul>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#marca">Nuestra raíz</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <button class="tema" id="tema" aria-label="Cambiar tema">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="inicio">
+  <div class="cont hero">
+    <div>
+      <span class="etiqueta">Technology Solutions · Santa Cruz, Bolivia</span>
+      <h1>Raíces firmes.<br><span>Tecnología que escala.</span></h1>
+      <p>Somos tu socio tecnológico integral: software a medida, ERP/CRM, inteligencia artificial, cloud y consultoría, con estándar internacional y orgullo cruceño.</p>
+      <div class="botones">
+        <a class="btn btn-pri" href="#contacto">Hablemos de tu proyecto</a>
+        <a class="btn btn-sec" href="#servicios">Ver servicios</a>
+      </div>
+    </div>
+    <div class="logo-hero">
+      <img class="logo-oscuro" src="assets/logo-oscuro.jpg" alt="Logotipo TAJIBOX Technology Solutions, fondo oscuro" width="880" height="675">
+      <img class="logo-claro" src="assets/logo-claro.jpg" alt="Logotipo TAJIBOX Technology Solutions, fondo claro" width="880" height="675">
+    </div>
+  </div>
+
+  <section class="alt" id="servicios">
+    <div class="cont">
+      <div class="cab">
+        <span class="etiqueta">Ecosistema</span>
+        <h2>Una sola marca, cinco frentes tecnológicos</h2>
+        <p>Todo lo que tu empresa necesita para crecer con orden: desde el primer sistema hasta la infraestructura que lo sostiene.</p>
+      </div>
+      <div class="grid">
+        <article class="tarjeta">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div>
+          <span class="sub">TAJIBOX</span><h3><b>SOFTWARE</b></h3>
+          <p>Aplicaciones web y móviles a medida, diseñadas para durar y crecer contigo.</p>
+        </article>
+        <article class="tarjeta">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.8 2.8M16.2 16.2 19 19M5 19l2.8-2.8M16.2 7.8 19 5"/></svg></div>
+          <span class="sub">TAJIBOX</span><h3><b>AI</b></h3>
+          <p>Automatización e inteligencia artificial aplicada a procesos reales de tu negocio.</p>
+        </article>
+        <article class="tarjeta">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H7a5 5 0 1 1 1-9.9A6 6 0 0 1 19.5 11 4 4 0 0 1 17.5 19z"/></svg></div>
+          <span class="sub">TAJIBOX</span><h3><b>CLOUD</b></h3>
+          <p>Infraestructura en la nube segura, escalable y monitoreada, sin sorpresas.</p>
+        </article>
+        <article class="tarjeta">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+          <span class="sub">TAJIBOX</span><h3><b>SYSTEMS</b></h3>
+          <p>ERP y CRM que integran ventas, inventario, finanzas y clientes en un solo lugar.</p>
+        </article>
+        <article class="tarjeta">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M6 16V10M11 16V6M16 16v-4M21 16V8"/></svg></div>
+          <span class="sub">TAJIBOX</span><h3><b>BUSINESS</b></h3>
+          <p>Consultoría y transformación digital: estrategia antes que herramientas.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="marca">
+    <div class="cont">
+      <div class="cab">
+        <span class="etiqueta">Nuestra raíz</span>
+        <h2>Nacidos en Santa Cruz de la Sierra</h2>
+        <p>El tajibo florece fuerte en plena estación seca. Así entendemos la tecnología: crecer firme, con estructura, incluso cuando el entorno es exigente.</p>
+      </div>
+      <div class="dos">
+        <div class="mitad">
+          <div class="palabra">TAJI</div>
+          <p>La fortaleza del tajibo, el orgullo cruceño y el crecimiento orgánico: soluciones que echan raíces en tu negocio.</p>
+        </div>
+        <div class="mitad">
+          <div class="palabra">BOX</div>
+          <p>Arquitectura, ecosistema de herramientas, orden e infraestructura tecnológica: todo bien construido y en su lugar.</p>
+        </div>
+      </div>
+      <div class="valores" style="margin-top:28px">
+        <span>Elegante</span><span>Precisa</span><span>Segura</span><span>Técnica</span><span>Orgullosa de sus raíces</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" style="padding-top:0">
+    <div class="cont">
+      <div class="cta">
+        <span class="etiqueta">Contacto</span>
+        <h2 style="margin-top:14px">¿Listo para construir algo sólido?</h2>
+        <p>Cuéntanos tu idea o el problema que quieres resolver. Te respondemos con una propuesta clara.</p>
+        <a class="btn btn-pri" href="mailto:?subject=Proyecto%20con%20TAJIBOX">Escríbenos</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="cont pie">
+    <span>© <span id="anio">2026</span> TAJIBOX — Technology Solutions</span>
+    <span><i class="verde"></i>Santa Cruz de la Sierra, Bolivia</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var r=document.documentElement, b=document.getElementById('tema');
+  try{var t=localStorage.getItem('tajibox-tema'); if(t) r.setAttribute('data-theme',t);}catch(e){}
+  b.addEventListener('click',function(){
+    var n=r.getAttribute('data-theme')==='dark'?'light':'dark';
+    r.setAttribute('data-theme',n);
+    try{localStorage.setItem('tajibox-tema',n);}catch(e){}
+  });
+  document.getElementById('anio').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
