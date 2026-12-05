@@ -2,7 +2,7 @@
 
 Sitio web de **TAJIBOX**, socio tecnológico integral nacido en Santa Cruz de la Sierra, Bolivia: software a medida, ERP/CRM, IA, cloud y consultoría.
 
-> **Raíces firmes. Tecnología que escala.**
+> **Tecnología que florece resultados.**
 
 ## Estructura
 - `index.html`: sitio completo (HTML + CSS + JS mínimo, sin dependencias de compilación).
